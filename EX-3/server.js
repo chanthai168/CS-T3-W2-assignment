@@ -57,9 +57,13 @@ const server = http.createServer((req, res) => {
 
                 const { name } = parsedData;
 
+                if(name.trim() == ''){
+                    return res.writeHead(401).end('Name must not be empty');
+                }
+
                 async function appendNameToFile(){
                     try{
-                        await fs.appendFile('submissions.txt',`${name} \n`);
+                        await fs.appendFile('submissions.txt',JSON.stringify(parsedData));
                         console.log('Data appended successfully');
                     }
                     catch(error){
